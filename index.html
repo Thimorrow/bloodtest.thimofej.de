@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloodtest: a test runner written in Blood</title>
+<meta name="description" content="Runs JavaScript and TypeScript tests. Reruns 1,000 of them about 7 ms after you save. Written in Blood. Experimental.">
+<meta name="theme-color" content="#eccd86">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://bloodtest.thimofej.de/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bloodtest.thimofej.de/">
+<meta property="og:title" content="Bloodtest: a test runner written in Blood">
+<meta property="og:description" content="Runs JavaScript and TypeScript tests. Every blood cell is one of them.">
+<meta property="og:image" content="https://bloodtest.thimofej.de/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bloodtest, written with 1,000 red blood cells">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="blood.js">
+<link rel="modulepreload" href="cells.js">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs">
+  <symbol id="out" viewBox="0 0 12 12"><path d="M2.2 9.8 9.5 2.5M4.2 2.2h5.6v5.6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<main>
+  <header class="hero">
+    <canvas id="blood" aria-hidden="true"></canvas>
+    <h1 aria-label="Bloodtest"><span>BLOOD</span><span>TEST</span></h1>
+    <div class="intro">
+      <p class="lead">A test runner for JavaScript and TypeScript, written in <a href="https://blood-lang.org">Blood</a>.</p>
+      <button class="copy" data-copy="npm install -D bloodtest"><code>npm install -D bloodtest</code><span aria-live="polite">copy</span></button>
+      <p class="links">
+        <a href="https://github.com/Thimorrow/bloodtest">GitHub <svg><use href="#out"/></svg></a>
+        <a href="https://www.npmjs.com/package/bloodtest">npm <svg><use href="#out"/></svg></a>
+      </p>
+    </div>
+    <div class="lab">
+      <p id="ask">Every cell is a test. Break the code.</p>
+      <div class="line">
+        <code><i>const</i> twice = n =&gt;</code>
+        <div id="edits" role="radiogroup" aria-labelledby="ask"></div>
+      </div>
+      <p id="report" aria-live="polite"><b>1000 passed</b> <code></code></p>
+    </div>
+  </header>
+
+  <div class="below">
+    <section>
+      <div class="rail">
+        <h2>7.5 ms after you save</h2>
+        <p>Save a file and Bloodtest reruns the tests that import it. Here that is 1,000 tests in one file. Each dot is one save.</p>
+        <p><code>--hot</code> keeps globals between runs.</p>
+      </div>
+      <div class="chart" id="save"></div>
+    </section>
+
+    <section>
+      <div class="rail">
+        <h2>A cold start is close to Bun</h2>
+        <p>A new process with 80 tests. Bun is slightly ahead.</p>
+        <p>Apple M5, Bun 1.5.0, Vitest 5.1.2.</p>
+        <p class="links"><a href="https://github.com/Thimorrow/bloodtest/blob/main/BENCHMARKS.md">Method <svg><use href="#out"/></svg></a> <a href="bench.js">Every run <svg><use href="#out"/></svg></a></p>
+      </div>
+      <div class="chart" id="fresh"></div>
+    </section>
+
+    <section>
+      <div class="rail">
+        <h2>Keep your imports</h2>
+        <p>Bloodtest answers eight test APIs itself. Common features work, some don’t yet.</p>
+        <p class="links"><a href="https://github.com/Thimorrow/bloodtest#native-compatibility">What works <svg><use href="#out"/></svg></a></p>
+      </div>
+      <div>
+        <div id="apis" role="tablist" aria-label="Test API"></div>
+        <div id="sources" class="stack"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="rail">
+        <h2>Or leave JavaScript behind</h2>
+        <p>BloodPack compiles a small part of TypeScript to a native program. This one is 286 kB, with no JavaScript engine inside.</p>
+        <p class="links"><a href="https://github.com/Thimorrow/bloodtest#try-the-blood-toolchain">Build it from source <svg><use href="#out"/></svg></a></p>
+      </div>
+      <div class="pair">
+<pre><i>import</i> { fahrenheit } <i>from</i> <s>"./convert"</s>;
+
+<i>const</i> input = Number(process.argv[2]);
+console.log(fahrenheit(input));</pre>
+<pre><u>$</u> bloodpack temperature.ts --compile -o temperature
+<u>$</u> ./temperature 100
+<b>212</b></pre>
+      </div>
+    </section>
+
+    <footer>
+      <p>Experimental. npm has the build for Macs with Apple Silicon. On Linux, <a href="https://github.com/Thimorrow/bloodtest#run-the-examples">build from source</a>.</p>
+      <p>By <a href="https://thimofej.de">Thimofej</a>. Also in Blood: <a href="https://bloodwright.thimofej.de">Bloodwright</a>. MIT.</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
