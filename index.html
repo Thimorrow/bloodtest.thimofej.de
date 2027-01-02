@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bloodtest: a test runner written in Blood</title>
-<meta name="description" content="Runs JavaScript and TypeScript tests. Reruns 1,000 of them about 7 ms after you save. Written in Blood. Experimental.">
+<meta name="description" content="Runs JavaScript and TypeScript tests. Reruns 1,000 of them about 7 ms after you save. Written in Blood.">
 <meta name="theme-color" content="#eccd86">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://bloodtest.thimofej.de/">
@@ -54,6 +54,41 @@
   <div class="below">
     <section>
       <div class="rail">
+        <h2>Built to start fast</h2>
+        <p>Median time of 11 fresh processes, with every test file isolated.</p>
+        <p>Linux x86-64, four virtual cores, Bun 1.5.0. Measured shortly before 0.4.0.</p>
+        <p class="links"><a href="https://github.com/Thimorrow/bloodtest/blob/main/BENCHMARKS.md">Method <svg><use href="#out"/></svg></a></p>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th scope="col">Workload</th><th scope="col"><code>bloodtest <span>--blood</span></code></th><th scope="col"><code>bun test <span>--isolate</span></code></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">One small file</th><td>1.8 ms</td><td>5.9 ms</td></tr>
+            <tr><th scope="row">256 small files</th><td>10 ms</td><td>123 ms</td></tr>
+            <tr><th scope="row">Zod 3.23.8</th><td>63 ms</td><td>220 ms</td></tr>
+          </tbody>
+        </table>
+        <ul class="limits">
+          <li><b>Heavy computation is slower.</b> In six compute workloads BloodJS took 1.5 to 13 times as long as Bun.</li>
+          <li><b>It can need more memory.</b> Zod peaked at 63 MB, against 57 MB in Bun.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="rail">
+        <h2>Made for coding agents</h2>
+        <p>Run what the edit affects, then only what failed. Each report is one JSON object.</p>
+        <p class="links"><a href="https://github.com/Thimorrow/bloodtest#run-only-the-affected-or-failed-files">How files are selected <svg><use href="#out"/></svg></a></p>
+      </div>
+      <div class="pair">
+<pre><u>$</u> bloodtest --changed --json
+<u>$</u> bloodtest --last-failed --json</pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="rail">
         <h2>7.5 ms after you save</h2>
         <p>Save a file and Bloodtest reruns the tests that import it. Here that is 1,000 tests in one file. Each dot is one save.</p>
         <p><code>--hot</code> keeps globals between runs.</p>
@@ -63,8 +98,8 @@
 
     <section>
       <div class="rail">
-        <h2>A cold start is close to Bun</h2>
-        <p>A new process with 80 tests. Bun is slightly ahead.</p>
+        <h2>JavaScriptCore starts close to Bun</h2>
+        <p>A new process with 80 tests on <code>--native</code>. Bun is slightly ahead.</p>
         <p>Apple M5, Bun 1.5.0, Vitest 5.1.2.</p>
         <p class="links"><a href="https://github.com/Thimorrow/bloodtest/blob/main/BENCHMARKS.md">Method <svg><use href="#out"/></svg></a> <a href="bench.js">Every run <svg><use href="#out"/></svg></a></p>
       </div>
@@ -101,7 +136,7 @@ console.log(fahrenheit(input));</pre>
     </section>
 
     <footer>
-      <p>Experimental. npm has the build for Macs with Apple Silicon. On Linux, <a href="https://github.com/Thimorrow/bloodtest#run-the-examples">build from source</a>.</p>
+      <p>On npm and PyPI for Macs with Apple Silicon and Linux x86-64. <a href="https://github.com/Thimorrow/bloodtest#install-from-npm">Requirements</a>.</p>
       <p>By <a href="https://thimofej.de">Thimofej</a>. Also in Blood: <a href="https://bloodwright.thimofej.de">Bloodwright</a>. MIT.</p>
     </footer>
   </div>
